@@ -1,56 +1,119 @@
-// EmailJS Configuration Keys
-// Service ID: service_3wyzj2h
-// Template ID: template_hs55b8
-// Public Key: user_hEvFFvKV8WJkG9qTY
+// EmailJS keys (public key is safe to ship in front-end code)
+const EMAILJS_SERVICE_ID = "service_3wyzj2h";
+const EMAILJS_TEMPLATE_ID = "template_hs55b8";
+const EMAILJS_PUBLIC_KEY = "user_hEvFFvKV8WJkG9qTY";
 
-//template_hs55b8
-//service_3wyzj2h
-//user_hEvFFvKV8WJkG9qTY
-
-let isModalOpen = false;
-let contrastToggle = false;
 const scaleFactor = 1 / 20;
 
+if (window.emailjs) {
+  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+}
+
+/* ---------- Floating hero shapes follow the mouse ---------- */
 function moveBackground(event) {
   const shapes = document.querySelectorAll(".shape");
   const x = event.clientX * scaleFactor;
   const y = event.clientY * scaleFactor;
 
-  for (let i=0; i < shapes.length; i++) {
-    const isOdd = i % 2 !== 0;
-    const boolInt = isOdd ? -1 : 1;
-    shapes[i].style.transform = `translate(${x * boolInt}px, ${y * boolInt}px)`;
-  }
+  shapes.forEach((shape, i) => {
+    const direction = i % 2 !== 0 ? -1 : 1;
+    shape.style.transform = `translate(${x * direction}px, ${y * direction}px) rotate(${x * direction * 10}deg)`;
+  });
 }
 
-function contact() {
- event.preventDefault();
- const loading = document.querySelector('.modal__overlay--loading');
- const success = document.querySelector('.modal__overlay--success');
- loading.classList += " modal__overlay--visible";
- emailjs
-  .sendForm(
-    'service_3wyzj2h', 
-    'template_hs55b8',
-    event.target,
-    'user_hEvFFvKV8WJkG9qTY' 
- ).then(() => {  
-   loading.classList.remove("modal__overlay--loading");
-   success.classList += " modal__overlay--visible";
- }).catch(() => {
-   loading.classList.remove("modal__overlay--visible");
-   alert(
-    "The email service is currently unavailable. Please contact me directly at joshuakaufman3827@gmail.com"
-   );
- });
+/* ---------- Dark mode (remembered between visits) ---------- */
+function toggleTheme() {
+  const isDark = document.body.classList.toggle("dark");
+  try {
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+  } catch (e) {}
 }
 
-let isModalOpen = false;
-function toggleModal() {
- if (isModalOpen) {
-    isModalOpen = false;
-    return document.body.classList.remove("modal--open");
-  }
-  isModalOpen = true;
-  document.body.classList += " modal--open"
+(function loadTheme() {
+  let saved = null;
+  try {
+    saved = localStorage.getItem("theme");
+  } catch (e) {}
+  if (saved === "dark") document.body.classList.add("dark");
+})();
+
+/* ---------- Mobile menu ---------- */
+function toggleMenu(forceClose) {
+  const links = document.getElementById("navLinks");
+  const burger = document.querySelector(".nav__burger");
+  const open = forceClose ? false : !links.classList.contains("open");
+  links.classList.toggle("open", open);
+  burger.setAttribute("aria-expanded", String(open));
+  burger.innerHTML = open ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
 }
+
+document.querySelectorAll(".nav__link").forEach((link) =>
+  link.addEventListener("click", () => toggleMenu(true))
+);
+
+/* ---------- Nav background + active link on scroll ---------- */
+const nav = document.getElementById("nav");
+const sections = document.querySelectorAll("main section[id]");
+
+function onScroll() {
+  nav.classList.toggle("nav--scrolled", window.scrollY > 20);
+
+  let current = "";
+  sections.forEach((section) => {
+    if (window.scrollY >= section.offsetTop - 140) current = section.id;
+  });
+  document.querySelectorAll(".nav__link").forEach((link) => {
+    link.classList.toggle("active", link.getAttribute("href") === `#${current}`);
+  });
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+/* ---------- Reveal sections as they scroll into view ---------- */
+const revealTargets = document.querySelectorAll(
+  ".section__title, .section__sub, .about__text, .about__card, .skill-group, .timeline__item, .project, .more__card, .contact__intro, .form"
+);
+revealTargets.forEach((el) => el.classList.add("reveal"));
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  revealTargets.forEach((el) => observer.observe(el));
+} else {
+  revealTargets.forEach((el) => el.classList.add("visible"));
+}
+
+/* ---------- Contact form ---------- */
+function contact(event) {
+  event.preventDefault();
+  const form = event.target;
+  const loading = document.querySelector(".form__overlay--loading");
+  const success = document.querySelector(".form__overlay--success");
+
+  loading.classList.add("form__overlay--visible");
+
+  emailjs
+    .sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form)
+    .then(() => {
+      loading.classList.remove("form__overlay--visible");
+      success.classList.add("form__overlay--visible");
+      form.reset();
+    })
+    .catch(() => {
+      loading.classList.remove("form__overlay--visible");
+      alert(
+        "The email service is currently unavailable. Please contact me directly at joshuakaufman3827@gmail.com"
+      );
+    });
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
