@@ -1,230 +1,436 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Joshua Kaufman</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://kit.fontawesome.com/3b7cfb0a39.js" crossorigin="anonymous"></script>
-    <script src="index.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script type="text/javascript">
-      (function() {
-        emailjs.init("user_hEvFFvKV8WJkG9qTY");
-   })();
-</script>    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joshua Kaufman | Software Developer</title>
+  <meta name="description" content="Joshua Kaufman is a software developer with a front-end focus, building responsive web apps with React, Next.js, TypeScript and Tailwind, from client business sites to AI-powered features.">
+  <meta property="og:title" content="Joshua Kaufman | Software Developer">
+  <meta property="og:description" content="Software developer, front-end focus: React, Next.js and TypeScript. Client websites, internship apps and AI-powered projects.">
+  <meta property="og:image" content="https://e-profile-1.vercel.app/assets/projects/skinstric.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Condensed:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.add("light")}catch(e){}</script>
+  <script src="https://kit.fontawesome.com/3b7cfb0a39.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="index.js" defer></script>
 </head>
 
 <body>
-  <section id="home">
-    <nav>
-      <Figure>
-        <img id="personal-logo" src="./assets/logo.svg" alt="Logo">
-      </Figure>
-      <ul class="nav__link--list">
-       <li class="nav__link">
-        <a href ="#" class="
-          nav__link--anchor
-          link__hover-effect
-          link__hover-effect--black
-       ">About</a>
-      </li>
-      <li class="nav__link" onclick="toggleModal()">
-       <a href ="#" class="
-          nav__link--anchor
-          link__hover-effect
-          link__hover-effect--black
-        ">Projects</a>
-      </li>
-      <li class="nav__link">
-        <a href ="#" class="
-          nav__link--anchor
-          link__hover-effect
-          link__hover-effect--black
-        ">Contact</a>
-      </li>
-      <li class="nav__link click">
-        <a href ="#" class="
-           nav__link--anchor
-           link__hover-effect
-           link__hover-effect--black
-        "><i class="fas fa-adjust"></i></a>
-      </li>
-    </ul>
-  </nav>
-  <header class="header">
-   <div class="header__content">
-     <h1 class="title">Hey!</h1>
-     <h1 class="title title--secondary">I'm Joshua</h1>   
-     <p class="header__para">
-       I'm a <b class="orange">Frontend Software Engineer</b> With passion for building web
-       applications with excellent 
-       user experiences. 
-       <br>
-       Here you can find information about <b class="orange" onclick="toggleModal()">my projects, skills, and experiences</b>.
-     </p>
-     <div class="social__list">
-       <a href="https://github.com/joshuakaufman3827" target="_blank" class="social__link">
-         <i class="fab fa-github"></i>
-        </a>
-        <a href="https://www.linkedin.com/in/joshbkaufman/" target="_blank" class="social__link">
-         <i class="fab fa-linkedin"></i>
-        </a>
-        <a href="./assets/Example Resume.pdf" target="_blank" class="social__link">
-           <i class="fas fa-file-pdf"></i>
-        </a>
+  <!-- ============ NAV ============ -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#home" class="nav__brand" aria-label="Back to top">
+        <img src="./assets/jk-logo.png" alt="JK logo" class="nav__logo">
+        <span class="nav__name">Joshua Kaufman</span>
+      </a>
+      <div class="nav__right">
+        <ul class="nav__links" id="navLinks">
+          <li><a href="#about" class="nav__link">About</a></li>
+          <li><a href="#skills" class="nav__link">Skills</a></li>
+          <li><a href="#experience" class="nav__link">Experience</a></li>
+          <li><a href="#clients" class="nav__link">Clients</a></li>
+          <li><a href="#projects" class="nav__link">Projects</a></li>
+          <li><a href="#contact" class="nav__link nav__link--cta">Contact</a></li>
+        </ul>
+        <button class="theme-switch" id="themeSwitch" onclick="toggleTheme()" role="switch" aria-checked="false" aria-label="Switch between dark and light mode">
+          <i class="fas fa-moon theme-switch__icon theme-switch__icon--moon"></i>
+          <i class="fas fa-sun theme-switch__icon theme-switch__icon--sun"></i>
+          <span class="theme-switch__knob"></span>
+        </button>
+        <button class="nav__burger" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">
+          <i class="fas fa-bars"></i>
+        </button>
       </div>
-     </div>
-   </header>
-   <button class="mail__btn click" onclick="toggleModal()">
-    <i class="fas fa-envelope"></i> 
-   </button>
-   <a href="#projects" class="scroll">
-     <div class="scroll__icon click"></div>   
-    </a>
-    <div class="modal">
-        <div class="modal__half modal__about">
-          <i class="fas fa-times modal__exit click"toggleModal()*></i>
-         <h3 class="modal__title">Here's some more about me</h3>
-         <h4 class="modal__sub-title modal__sub-title--about">Frontend Software Engineer</h4>
-         <p class="modal__para">
-           I'm a <b class="orange">frontend software engineer</b> with a passion for building web applications with excellent user experiences. I have experience working with HTML, CSS, JavaScript,
-           and great user interfaces.
-         <br>
-           I'm currently working on a variety of difficult projects with the ability to increase your productivity.
-         </p>
-         <div class="modal__languages">
-            <figure class="modal__language">
-                <img class="modal__language--img" src="./assets/triangle.svg" alt="Programming Languages">
-                <span class="language__name">HTML</span>
-            </figure>
-             <figure class="modal__language">
-                <img class="modal__language--img" src="./assets/triangle.svg" alt="Programming Languages">
-                <span class="language__name">CSS</span>
-            </figure>
-             <figure class="modal__language">
-                <img class="modal__language--img" src="./assets/triangle.svg" alt="Programming Languages">
-                <span class="language__name">JavaScript</span>
-            </figure>
-             <figure class="modal__language">
-                <img class="modal__language--img" src="./assets/triangle.svg" alt="Programming Languages">
-                <span class="language__name">Vue.js</span>
-            </figure>
-          </div>
-        </div>
-        <div class="modal__half modal__contact">
-            <i class="fas fa-times modal__exit click"onclick="toggleModal()"></i>
-         <h3 class="modal__title modal__title--contact">
-            Let's have a chat!
-         </h3>
-         <h3 class="modal__sub-title modal__sub-title--contact">
-           I'm always open to discussing new projects and creative ideas.
-         </h3>
-         <form id="contact__form" onsubmit="contact(event)">
-         <div class="form__item">
-           <label class="form__item--label">Name</label>
-           <input class="input" name="user_name" type="text" required></Input>
-         </div>
-         <div class="form__item">
-           <label class="form__item--label">Email</label>
-           <input class="input" name="user_email" type="email" required></Input>
-         </div>
-         <div class="form__item">
-           <label class="form__item--label">Message</label>
-           <textarea class="input" name="message" type="text" required></textarea>
-         </div>
-         <button i="contact__submit" class="form__submit">
-          Send it my way!
-         </button>
-       </form>
-       <div class="modal__overlay modal__overlay--loading">
-        <i class="fas fa-spinner"></i>
-       </div>
-       <div class="modal__overlay modal__overlay--success">
-         Thanks for reaching out! I'll get back to you as soon as I can.
-       </div>
     </div>
-    <i class="fas fa-times modal__exit click"></i>
-  </div>
-  </section>
-  <section id="projects">
-    <div class="container">
-     <div class="row">
-       <h1 class="section__title">
-         Here are some of my <span class="orange">projects</span>
-       </h1>
-       <ul class="project__list">
-         <li class="project">
-            <div class="project__wrapper">
-                <img src="./assets/blinker mockup.png" class="project__img" alt="project mockup">
-                <div class="project__wrapper--bg"></div>
-                <div class="project__description">
-                  <h3 class="project__description--title">
-                        Car Sales Projects
-                    </h3>
-                    <h4 class="project__description--sub-title">
-                        HTML, CSS, JavaSCript, Vue, Vuex
-                    </h4>
-                    <p class="project__description--para">
-                        A car sales project built using Vue and Vuex. It features a responsive design, dynamic content rendering, and state management for a seamless user experience.
-                    </p>
-                    <div class="project__description--links">
-                        <a href="#" class="project__description--link">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="#" class="project__description--link">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                    </div>
-               </div>
-            </div>       
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="home" onmousemove="moveBackground(event)">
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="glow glow--1" aria-hidden="true"></div>
+    <div class="glow glow--2" aria-hidden="true"></div>
+    <img src="./assets/circle.svg" class="shape shape--1" alt="" aria-hidden="true">
+    <img src="./assets/squiggly.svg" class="shape shape--2" alt="" aria-hidden="true">
+    <img src="./assets/triangle.svg" class="shape shape--3" alt="" aria-hidden="true">
+    <img src="./assets/semi circle.svg" class="shape shape--4" alt="" aria-hidden="true">
+
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <p class="hero__eyebrow">Software Developer <span class="hero__sep">|</span> Front-End Focus</p>
+        <h1 class="hero__title">Hey! I'm<br><span class="hero__name">Joshua.</span></h1>
+        <p class="hero__para">
+          I build fast, responsive web apps with <b>React, Next.js and TypeScript</b>,
+          and wire up the back end when a project needs it. My work ranges from live
+          business websites for clients to AI-powered features.
+        </p>
+        <div class="hero__actions">
+          <a href="#projects" class="btn btn--primary">See my work <i class="fas fa-arrow-right"></i></a>
+          <a href="#contact" class="btn btn--ghost">Let's talk</a>
+        </div>
+        <div class="hero__social">
+          <a href="https://github.com/joshuakaufman3827" target="_blank" rel="noopener" class="social" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/joshbkaufman/" target="_blank" rel="noopener" class="social" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="mailto:joshuakaufman3827@gmail.com" class="social" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          <!-- Resume: when your PDF is ready, put it in /assets and uncomment this line
+          <a href="./assets/Joshua-Kaufman-Resume.pdf" target="_blank" class="social" aria-label="Resume"><i class="fas fa-file-pdf"></i></a> -->
+        </div>
+      </div>
+
+      <div class="code-card" aria-label="A short code snippet describing Joshua">
+        <div class="code-card__bar">
+          <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+          <span class="code-card__file">joshua.js</span>
+        </div>
+<pre class="code-card__body"><code><span class="t-k">const</span> <span class="t-v">joshua</span> = {
+  <span class="t-p">role</span>: <span class="t-s">"Software Developer"</span>,
+  <span class="t-p">focus</span>: <span class="t-s">"Front-End"</span>,
+  <span class="t-p">stack</span>: [<span class="t-s">"React"</span>, <span class="t-s">"Next.js"</span>,
+          <span class="t-s">"TypeScript"</span>, <span class="t-s">"Tailwind"</span>],
+  <span class="t-p">alsoBuilds</span>: [<span class="t-s">"Node"</span>, <span class="t-s">"Express"</span>, <span class="t-s">"Firebase"</span>],
+  <span class="t-p">shipped</span>: {
+    <span class="t-p">clientSites</span>: <span class="t-n">2</span>,
+    <span class="t-p">internshipApps</span>: <span class="t-n">2</span>,
+  },
+  <span class="t-p">openToWork</span>: <span class="t-n">true</span>,
+};<span class="cursor"></span></code></pre>
+      </div>
+    </div>
+
+    <a href="#about" class="scroll" aria-label="Scroll down"><span class="scroll__icon"></span></a>
+  </header>
+
+  <main>
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section">
+      <div class="container about">
+        <div class="about__text">
+          <h2 class="section__title">A little <span class="orange">about me</span></h2>
+          <p>
+            I build websites and web apps that look sharp and work smoothly on every screen.
+            I learned by shipping real projects. I completed a front-end virtual internship
+            where I built two full applications in sprint-style phases with mentor review.
+            I've designed and launched websites for local businesses, and I'm now working
+            through real tickets on a company's marketing site.
+          </p>
+          <p>
+            Lately I've been working with AI in two ways: as a <b>feature</b>, with apps that call
+            Google's Gemini and image-analysis APIs, and as a <b>tool</b>, using GitHub Copilot and
+            Claude to move faster without cutting corners. I'm front-end first, but I'm comfortable building
+            the back end a project needs, from Node and Express servers to Firebase auth and databases. I care about clean, readable code,
+            pixel-accurate design and the small details that make a site feel good to use.
+          </p>
+        </div>
+        <ul class="about__cards">
+          <li class="about__card">
+            <i class="fas fa-mobile-alt"></i>
+            <h3>Responsive first</h3>
+            <p>Layouts that hold up from phones to wide screens.</p>
+          </li>
+          <li class="about__card">
+            <i class="fas fa-pencil-ruler"></i>
+            <h3>Design to code</h3>
+            <p>Turning Figma designs into accurate, working UI.</p>
+          </li>
+          <li class="about__card">
+            <i class="fas fa-handshake"></i>
+            <h3>Client-ready</h3>
+            <p>From first draft through client review to launch.</p>
+          </li>
+          <li class="about__card">
+            <i class="fas fa-robot"></i>
+            <h3>AI-powered</h3>
+            <p>Building with AI APIs and AI-assisted workflows.</p>
           </li>
         </ul>
       </div>
-    </div>
-  </section>
-  <footer>
-    <div class="container">
-      <div class="footer__row">
-   
-     <figure>
-       <img class="footer__logo--img" src="./assets/logo.svg" alt="logo">
-     </figure>
-     <div class="footer__social--list">
-       <a href="#" class="
-        footer__social--link
-        link__hover-effect
-        link__hover-effect--white
-      ">
-        Github
-      </a>
-       <a href="#" class="
-        footer__social--link
-        link__hover-effect
-        link__hover-effect--white
-      ">
-        LinkedIn
-      </a>
-       <a href="#" class="
-        footer__social--link
-        link__hover-effect
-        link__hover-effect--white
-      ">
-        Contact
-       </a>
-       <a href="#" class="
-        footer__social--link
-        link__hover-effect
-        link__hover-effect--white
-      ">
-        Resume
-       </a>
+    </section>
+
+    <!-- ============ SKILLS / TECH STACK ============ -->
+    <section id="skills" class="section section--alt">
+      <div class="container">
+        <h2 class="section__title">My <span class="orange">tech stack</span></h2>
+        <p class="section__sub">The languages, frameworks and tools I use to build and ship.</p>
+
+        <div class="skills">
+          <div class="skill-group">
+            <h3 class="skill-group__title">Languages</h3>
+            <ul class="skill-list">
+              <li class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="">HTML5</li>
+              <li class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="">CSS3</li>
+              <li class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="">JavaScript</li>
+              <li class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="">TypeScript</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group__title">Frameworks &amp; Libraries</h3>
+            <ul class="skill-list">
+              <li class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="">React</li>
+              <li class="skill"><img class="icon--mono" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="">Next.js</li>
+              <li class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg" alt="">Redux</li>
+              <li class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="">Tailwind CSS</li>
+              <li class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="">Vue.js</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group__title">Backend &amp; Data</h3>
+            <ul class="skill-list">
+              <li class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="">Node.js</li>
+              <li class="skill"><img class="icon--mono" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="">Express</li>
+              <li class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" alt="">Firebase</li>
+              <li class="skill"><i class="fas fa-plug skill__fa"></i>REST APIs</li>
+              <li class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="">Postman</li>
+            </ul>
+          </div>
+
+          <div class="skill-group skill-group--wide">
+            <h3 class="skill-group__title">Tools &amp; Workflow</h3>
+            <ul class="skill-list">
+              <li class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="">VS Code</li>
+              <li class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="">Git</li>
+              <li class="skill"><img class="icon--mono" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="">GitHub</li>
+              <li class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg" alt="">npm</li>
+              <li class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg" alt="">Vite</li>
+              <li class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="">Figma</li>
+              <li class="skill"><img class="icon--mono" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg" alt="">Vercel</li>
+              <li class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/netlify/netlify-original.svg" alt="">Netlify</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group__title">AI</h3>
+            <ul class="skill-list">
+              <li class="skill"><i class="fas fa-star skill__fa skill__fa--gemini"></i>Gemini API</li>
+              <li class="skill"><i class="fab fa-github-alt skill__fa"></i>GitHub Copilot</li>
+              <li class="skill"><i class="fas fa-asterisk skill__fa skill__fa--claude"></i>Claude</li>
+              <li class="skill"><i class="fas fa-terminal skill__fa"></i>OpenAI Codex</li>
+            </ul>
+          </div>
+        </div>
       </div>
-       <div class="footer__copyright">Copyright 2026 Joshua Kaufman. All rights reserved.</div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="section">
+      <div class="container">
+        <h2 class="section__title">Where I've <span class="orange">worked</span></h2>
+        <p class="section__sub">Real projects, real feedback and real users.</p>
+
+        <ol class="timeline">
+          <li class="timeline__item">
+            <span class="timeline__dot"></span>
+            <div class="timeline__card">
+              <div class="timeline__head">
+                <h3>Front-End Developer, Work Experience</h3>
+                <span class="timeline__tag timeline__tag--now">Current</span>
+              </div>
+              <p class="timeline__org">Calico Media</p>
+              <p>Working through real tickets on the company's marketing website using a Git fork and pull-request workflow, including fixing the homepage layout so it works properly on phones.</p>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__dot"></span>
+            <div class="timeline__card">
+              <div class="timeline__head">
+                <h3>Freelance Web Developer</h3>
+                <span class="timeline__tag">Client work</span>
+              </div>
+              <p class="timeline__org">DroneTech Solutions · Jerry's Handyman Services</p>
+              <p>Designed, built and deployed business websites for local companies, taking each one from first draft through client review to a live site that helps customers find services and ask for quotes.</p>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__dot"></span>
+            <div class="timeline__card">
+              <div class="timeline__head">
+                <h3>Front-End Developer Intern</h3>
+                <span class="timeline__tag">Virtual internship</span>
+              </div>
+              <p class="timeline__org">Frontend Simplified</p>
+              <p>Built two production-style apps in phased sprints with mentor review: <b>Skinstric</b>, an AI skincare intake app built to match a Figma design, and <b>Ultraverse</b>, an NFT marketplace powered by live API data. Each step was pushed to GitHub and deployed to Vercel.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ CLIENT WORK ============ -->
+    <section id="clients" class="section section--alt">
+      <div class="container">
+        <h2 class="section__title">Client <span class="orange">work</span></h2>
+        <p class="section__sub">Real websites for real businesses, built, reviewed by the owner and launched.</p>
+
+        <ul class="clients">
+        <li class="client">
+          <a href="https://drone-tech-1.vercel.app" target="_blank" rel="noopener" class="project__img-wrap client__img-wrap">
+            <img src="./assets/projects/dronetech.jpg" alt="DroneTech Solutions home page" class="project__img" loading="lazy">
+          </a>
+          <div class="client__body">
+            <span class="project__kicker"><span class="live-dot"></span>Live client website</span>
+            <h3 class="client__title">DroneTech Solutions</h3>
+            <p class="project__desc">A business website for a Southeast Texas drone services company covering precision spraying, aquatic management, solar diagnostics and wildlife surveys. It's built to show off their services and turn visitors into quote requests, with a light/dark mode toggle.</p>
+            <ul class="tags"><li>Responsive</li><li>Light/Dark mode</li><li>Quote requests</li><li>Vercel</li></ul>
+            <div class="project__links">
+              <a href="https://drone-tech-1.vercel.app" target="_blank" rel="noopener" class="btn btn--sm btn--primary"><i class="fas fa-external-link-alt"></i> Visit site</a>
+              <a href="https://github.com/joshuakaufman3827/Drone-Tech-Soloutions" target="_blank" rel="noopener" class="btn btn--sm btn--ghost"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+        </li>
+        <li class="client">
+          <a href="https://stellar-pie-91c64b.netlify.app" target="_blank" rel="noopener" class="project__img-wrap client__img-wrap">
+            <img src="./assets/projects/handyman.jpg" alt="Jerry's Handyman Services home page" class="project__img" loading="lazy">
+          </a>
+          <div class="client__body">
+            <span class="project__kicker"><span class="live-dot"></span>Live client website</span>
+            <h3 class="client__title">Jerry's Handyman Services</h3>
+            <p class="project__desc">A business website for a local handyman with services, pricing, testimonials, a gallery of recent work and a quote call-to-action, so homeowners can quickly see what he offers and get in touch.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Netlify</li></ul>
+            <div class="project__links">
+              <a href="https://stellar-pie-91c64b.netlify.app" target="_blank" rel="noopener" class="btn btn--sm btn--primary"><i class="fas fa-external-link-alt"></i> Visit site</a>
+            </div>
+          </div>
+        </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section__title">Featured <span class="orange">projects</span></h2>
+        <p class="section__sub">Click a project to see it live, or dig into the code.</p>
+
+        <ul class="projects">
+          <!-- Skinstric -->
+          <li class="project">
+            <a href="https://skinstric-internship-iota-ten.vercel.app" target="_blank" rel="noopener" class="project__img-wrap">
+              <img src="./assets/projects/skinstric.jpg" alt="Skinstric home page" class="project__img" loading="lazy">
+            </a>
+            <div class="project__body">
+              <span class="project__kicker">Internship · AI</span>
+              <h3 class="project__title">Skinstric</h3>
+              <p class="project__desc">An AI skincare intake app. Users enter their details, then upload a photo or take a live selfie with their webcam to get a demographic analysis from an image API. Built to match a Figma design closely and tested on mobile camera and photo upload.</p>
+              <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Tailwind</li><li>REST API</li><li>Webcam</li></ul>
+              <div class="project__links">
+                <a href="https://skinstric-internship-iota-ten.vercel.app" target="_blank" rel="noopener" class="btn btn--sm btn--primary"><i class="fas fa-external-link-alt"></i> Live site</a>
+                <a href="https://github.com/joshuakaufman3827/Skinstric-Internship" target="_blank" rel="noopener" class="btn btn--sm btn--ghost"><i class="fab fa-github"></i> Code</a>
+              </div>
+            </div>
+          </li>
+          <!-- Ultraverse -->
+          <li class="project">
+            <a href="https://joshua-internship-seven.vercel.app" target="_blank" rel="noopener" class="project__img-wrap">
+              <img src="./assets/projects/ultraverse.jpg" alt="Ultraverse NFT marketplace home page" class="project__img" loading="lazy">
+            </a>
+            <div class="project__body">
+              <span class="project__kicker">Internship · React</span>
+              <h3 class="project__title">Ultraverse NFT Marketplace</h3>
+              <p class="project__desc">An NFT marketplace that loads live data from an API: sliding Hot Collections and New Items carousels, auction countdown timers, Top Sellers, and explore, author and item detail pages, with skeleton loading states while data comes in.</p>
+              <ul class="tags"><li>React</li><li>React Router</li><li>REST API</li><li>Carousels</li><li>Skeleton loaders</li></ul>
+              <div class="project__links">
+                <a href="https://joshua-internship-seven.vercel.app" target="_blank" rel="noopener" class="btn btn--sm btn--primary"><i class="fas fa-external-link-alt"></i> Live site</a>
+                <a href="https://github.com/joshuakaufman3827/Joshua---Internship" target="_blank" rel="noopener" class="btn btn--sm btn--ghost"><i class="fab fa-github"></i> Code</a>
+              </div>
+            </div>
+          </li>
+          <!-- Summarist -->
+          <li class="project">
+            <a href="https://vinternship2-chi.vercel.app" target="_blank" rel="noopener" class="project__img-wrap">
+              <img src="./assets/projects/summarist.jpg" alt="Summarist home page" class="project__img" loading="lazy">
+            </a>
+            <div class="project__body">
+              <span class="project__kicker">Course project · Full app</span>
+              <h3 class="project__title">Summarist</h3>
+              <p class="project__desc">A full book-summary platform with email, Google and guest login, a personalized "For You" feed, search, an audio player, a saved library and premium plans that unlock locked books. Users and subscriptions are stored in Firebase.</p>
+              <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Tailwind</li><li>Firebase Auth</li><li>Firestore</li></ul>
+              <div class="project__links">
+                <a href="https://vinternship2-chi.vercel.app" target="_blank" rel="noopener" class="btn btn--sm btn--primary"><i class="fas fa-external-link-alt"></i> Live site</a>
+                <a href="https://github.com/joshuakaufman3827/Vinternship2" target="_blank" rel="noopener" class="btn btn--sm btn--ghost"><i class="fab fa-github"></i> Code</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <h3 class="more__title">More projects</h3>
+        <ul class="more">
+          <li class="more__card">
+            <a href="https://buiild-like-a-pro.vercel.app" target="_blank" rel="noopener" class="more__thumb"><img src="./assets/projects/movies.jpg" alt="Movie Rentals catalog page" loading="lazy"></a>
+            <div class="more__body">
+              <span class="project__kicker">Personal project · API</span>
+              <h4>Movie Rentals</h4>
+              <p>A movie rental catalog with real film data: search, six sort options, an IMDb rating filter and rental prices.</p>
+              <ul class="tags tags--sm"><li>JavaScript</li><li>REST API</li><li>Search &amp; filter</li></ul>
+              <div class="more__links"><a href="https://buiild-like-a-pro.vercel.app" target="_blank" rel="noopener" class="more__link"><i class="fas fa-external-link-alt"></i> Live site</a></div>
+            </div>
+          </li>
+          <li class="more__card">
+            <div class="more__thumb more__thumb--placeholder"><i class="fas fa-book-open"></i></div>
+            <div class="more__body">
+              <span class="project__kicker">Course project · React</span>
+              <h4>Library App</h4>
+              <p>A React online bookstore with featured and discounted books, a catalog, book detail pages with ratings and prices, and a shopping cart.</p>
+              <ul class="tags tags--sm"><li>React</li><li>React Router v6</li><li>Cart state</li></ul>
+              <div class="more__links"><span class="more__link more__link--muted">Live demo coming soon</span></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section contact">
+      <div class="container contact__inner">
+        <div class="contact__intro">
+          <h2 class="section__title">Let's have a <span class="orange">chat!</span></h2>
+          <p>
+            I'm looking for my next developer role and I'm always open to new projects and ideas.
+            Send me a message and I'll get back to you as soon as I can.
+          </p>
+          <ul class="contact__list">
+            <li><i class="fas fa-envelope"></i><a href="mailto:joshuakaufman3827@gmail.com">joshuakaufman3827@gmail.com</a></li>
+            <li><i class="fab fa-linkedin-in"></i><a href="https://www.linkedin.com/in/joshbkaufman/" target="_blank" rel="noopener">linkedin.com/in/joshbkaufman</a></li>
+            <li><i class="fab fa-github"></i><a href="https://github.com/joshuakaufman3827" target="_blank" rel="noopener">github.com/joshuakaufman3827</a></li>
+          </ul>
+        </div>
+
+        <form id="contact__form" class="form" onsubmit="contact(event)">
+          <div class="form__item">
+            <label for="user_name">Name</label>
+            <input id="user_name" name="user_name" type="text" required>
+          </div>
+          <div class="form__item">
+            <label for="user_email">Email</label>
+            <input id="user_email" name="user_email" type="email" required>
+          </div>
+          <div class="form__item">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary form__submit">Send it my way! <i class="fas fa-paper-plane"></i></button>
+          <div class="form__overlay form__overlay--loading"><i class="fas fa-spinner fa-spin"></i></div>
+          <div class="form__overlay form__overlay--success">Thanks for reaching out! I'll get back to you as soon as I can.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#home" class="footer__brand"><img src="./assets/jk-logo.png" alt="JK logo" class="footer__logo"></a>
+      <ul class="footer__links">
+        <li><a href="https://github.com/joshuakaufman3827" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/joshbkaufman/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <p class="footer__copy">© <span id="year">2026</span> Joshua Kaufman. All rights reserved.</p>
     </div>
   </footer>
 </body>
-
 </html>

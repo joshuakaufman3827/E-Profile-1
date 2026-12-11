@@ -21,21 +21,55 @@ function moveBackground(event) {
   });
 }
 
-/* ---------- Dark mode (remembered between visits) ---------- */
-function toggleTheme() {
-  const isDark = document.body.classList.toggle("dark");
-  try {
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-  } catch (e) {}
+/* ---------- Light / dark switch (dark is default, choice is remembered) ---------- */
+function syncThemeSwitch() {
+  const isLight = document.documentElement.classList.contains("light");
+  const sw = document.getElementById("themeSwitch");
+  if (sw) sw.setAttribute("aria-checked", String(isLight));
 }
 
-(function loadTheme() {
-  let saved = null;
+function toggleTheme() {
+  const isLight = document.documentElement.classList.toggle("light");
   try {
-    saved = localStorage.getItem("theme");
+    localStorage.setItem("theme", isLight ? "light" : "dark");
   } catch (e) {}
-  if (saved === "dark") document.body.classList.add("dark");
-})();
+  syncThemeSwitch();
+}
+syncThemeSwitch();
+
+/* ---------- Scrolling tech strip under the hero ---------- */
+const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/";
+const marqueeTech = [
+  ["React", "react/react-original"],
+  ["Next.js", "nextjs/nextjs-original", true],
+  ["TypeScript", "typescript/typescript-original"],
+  ["JavaScript", "javascript/javascript-original"],
+  ["Tailwind CSS", "tailwindcss/tailwindcss-original"],
+  ["Redux", "redux/redux-original"],
+  ["Node.js", "nodejs/nodejs-original"],
+  ["Express", "express/express-original", true],
+  ["Firebase", "firebase/firebase-plain"],
+  ["HTML5", "html5/html5-original"],
+  ["CSS3", "css3/css3-original"],
+  ["Vite", "vitejs/vitejs-original"],
+  ["Git", "git/git-original"],
+  ["GitHub", "github/github-original", true],
+  ["VS Code", "vscode/vscode-original"],
+  ["Figma", "figma/figma-original"],
+  ["Vercel", "vercel/vercel-original", true],
+  ["Vue.js", "vuejs/vuejs-original"],
+];
+const marquee = document.getElementById("marquee");
+if (marquee) {
+  const items = marqueeTech
+    .map(
+      ([name, path, mono]) =>
+        `<span class="marquee__item"><img src="${DEVICON}${path}.svg" alt=""${mono ? ' class="icon--mono"' : ""}>${name}</span>`
+    )
+    .join("");
+  // doubled so the loop is seamless
+  marquee.innerHTML = items + items;
+}
 
 /* ---------- Mobile menu ---------- */
 function toggleMenu(forceClose) {
